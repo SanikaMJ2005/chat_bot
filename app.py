@@ -4,8 +4,9 @@ from azure.ai.inference.models import SystemMessage, UserMessage
 from azure.core.credentials import AzureKeyCredential
 
 endpoint = "https://models.github.ai/inference"
-model = "deepseek/DeepSeek-V3-0324"
+model = "gpt-4o-mini"
 token = os.environ["GITHUB_TOKEN"]
+
 
 client = ChatCompletionsClient(
     endpoint=endpoint,
@@ -14,8 +15,8 @@ client = ChatCompletionsClient(
 
 response = client.complete(
     messages=[
-        SystemMessage("You are a helpful assistant "),
-        UserMessage("who is the best player in the world"),
+        SystemMessage("give the answer in one word "),
+        UserMessage("who is the finance minister of india"),
     ],
     temperature=1.0,
     top_p=1.0,
